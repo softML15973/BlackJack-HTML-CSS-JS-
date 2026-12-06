@@ -1,21 +1,43 @@
-let firstCard = 10
-let secondCard = 4
-let sum = firstCard + secondCard
-let hasBlackJack = false
-let isAlive = true
-let message = ""
+let firstCard = 10;
+let secondCard = 4;
+let sum = firstCard + secondCard;
+let hasBlackJack = false;
+let isAlive = true;
+const cardsArr = [firstCard,secondCard];
+let messageEl = document.getElementById("message-el");
+let cardsEl = document.getElementById("cards-el");
+let sumEl = document.getElementById("sum-el");
 
+function startGame(){
+    renderGame();
+}
 
-function startGame() {
+function renderGame() {
     if (sum <= 20) {
-        message = "Do you want to draw a new card? 🙂"
+        message = "Do you want to draw a new card?"
     } else if (sum === 21) {
-        message = "Wohoo! You've got Blackjack! 🥳"
+        message = "You've got Blackjack!"
         hasBlackJack = true
     } else {
-        message = "You're out of the game! 😭"
+        message = "You're out of the game!"
         isAlive = false
     }
-    // 2. Display the message in the messageEl using messageEl.textContent
-    console.log(message)    
+    messageEl.textContent = message;
+    sumEl.textContent = "Sum: " + sum;
+    
+    if(cardsEl.textContent === "Cards: "){
+        for (const card of cardsArr) {
+            cardsEl.textContent += card + " ";
+        }
+    }
+    else{
+        cardsEl.textContent += cardsArr.at(-1) + " ";
+    }
+}
+
+function newCard(){
+    let card = 7;
+    sum += card;
+    cardsArr.push(card);
+    startGame();
 }
