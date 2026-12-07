@@ -68,8 +68,3 @@ function newCard(){
         alert("You are not allowed to get a new card");
     }
 }
-
-console.log(myFunc);
-const myFunc = function (){
-    console.log("hello");
-}
