@@ -1,15 +1,37 @@
-let firstCard = 10;
-let secondCard = 4;
-let sum = firstCard + secondCard;
+let sum = 0;
 let hasBlackJack = false;
-let isAlive = true;
-const cardsArr = [firstCard,secondCard];
-let messageEl = document.getElementById("message-el");
-let cardsEl = document.getElementById("cards-el");
-let sumEl = document.getElementById("sum-el");
+let isAlive = false;
+const cardsArr = [];
+const player = {
+    name: "Jack",
+    chips: "$145"
+};
+const messageEl = document.getElementById("message-el");
+const cardsEl = document.getElementById("cards-el");
+const sumEl = document.getElementById("sum-el");
+const playerEl = document.getElementById("player-el");
+playerEl.textContent += player.name + ": " + player.chips;
+
 
 function startGame(){
+    let firstCard = random();
+    let secondCard = random();
+    cardsArr.push(firstCard);
+    cardsArr.push(secondCard);
+    isAlive = true;
+    sum = firstCard + secondCard;
     renderGame();
+}
+
+function random(){
+    let randomNumber = Math.floor(Math.random()*13)+1;
+    if(randomNumber === 1){
+        randomNumber = 11;
+    }
+    else if(randomNumber === 11 || randomNumber === 12 || randomNumber === 13){
+        randomNumber = 10;
+    }   
+    return randomNumber;
 }
 
 function renderGame() {
@@ -36,8 +58,18 @@ function renderGame() {
 }
 
 function newCard(){
-    let card = 7;
-    sum += card;
-    cardsArr.push(card);
-    startGame();
+    if(isAlive === true && hasBlackJack === false){
+        let card = random();
+        sum += card;
+        cardsArr.push(card);
+        renderGame();
+    }
+    else{
+        alert("You are not allowed to get a new card");
+    }
+}
+
+console.log(myFunc);
+const myFunc = function (){
+    console.log("hello");
 }
